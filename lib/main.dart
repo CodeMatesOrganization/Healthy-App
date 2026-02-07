@@ -2,7 +2,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:healthy_app/core/app_router/app_router.dart';
-
 import 'package:healthy_app/core/controller/session_controller.dart';
 import 'package:healthy_app/core/di/di.dart';
 import 'package:healthy_app/core/helpers/session_expired_handler.dart';
