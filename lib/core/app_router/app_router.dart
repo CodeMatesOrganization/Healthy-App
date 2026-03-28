@@ -97,7 +97,7 @@ class AppRouter {
 
   static final GoRouter router = GoRouter(
     navigatorKey: rootNavigatorKey,
-    initialLocation: Routes.homePath,
+    initialLocation: Routes.loginPath,
     redirect: (context, state) async {
       return null;
 

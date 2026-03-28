@@ -34,6 +34,7 @@ abstract class DioModule {
     );
   }
 
+  @Named("authDio")
   @singleton
   Dio dio(
     AuthInterceptor authInterceptor,

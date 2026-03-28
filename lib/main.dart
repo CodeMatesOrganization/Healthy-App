@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:healthy_app/core/app_router/app_router.dart';
 import 'package:healthy_app/core/controller/session_controller.dart';
 import 'package:healthy_app/core/di/di.dart';
@@ -9,11 +10,13 @@ import 'package:healthy_app/core/l10n/app_localizations.dart';
 import 'package:healthy_app/core/l10n/view_model/language_cubit.dart';
 import 'package:healthy_app/core/theme/app_theme.dart';
 
- main()  {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-   configureDependencies();
 
+  await dotenv.load(fileName: ".env");
+
+  await configureDependencies();
 
   runApp(const MyApp());
 }
@@ -26,7 +29,7 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  // final _sessionController = getIt<SessionController>();
+   // final _sessionController = getIt<SessionController>();
   late StreamSubscription? _subscription;
   late SessionController _sessionController;
 
